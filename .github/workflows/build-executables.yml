@@ -93,6 +93,8 @@ jobs:
         with:
           name: MultiLaserController-Windows-${{ env.VERSION }}
           path: Releases/
+          # The release step copies these to the GitHub release; don't keep them for 90 days.
+          retention-days: 3
 
       - name: Publish GitHub release
         if: github.ref_type == 'tag'
